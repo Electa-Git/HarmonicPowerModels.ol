@@ -1,7 +1,7 @@
 \section{Numerical Illustration}
 \label{sec:numerical_illustration}
 
-\del{This section presents the numerical illustration of the robust harmonic hosting capacity problem of a phase-balanced three-phase power system. Two case studies are considered on the same test network: first, every harmonic order up to the 50th, including the zero-sequence harmonics, without uncertainty on the current angles, to assess the transformer windings and earthing; and second, the characteristic harmonics up to the 25th with uncertain current angles, to assess the choice of the risk factor and the network data and their uncertainty.}\add{Two case studies are considered on the IEEE 30-bus system: every harmonic order up to the 50th without recombination, Section~\ref{sec:zero_sequence_results}, and the characteristic harmonics up to the 25th with uncertain current angles, Section~\ref{sec:ieee30_physical}.} All results are presented in per-unit using a 100\,MVA basis.
+This section presents the numerical illustration of the robust harmonic hosting capacity problem of a phase-balanced three-phase power system. Two case studies are considered on the same test network: first, every harmonic order up to the 50th, including the zero-sequence harmonics, without uncertainty on the current angles, to assess the transformer windings and earthing; and second, the characteristic harmonics up to the 25th with uncertain current angles, to assess the choice of the risk factor and the network data and their uncertainty. All results are presented in per-unit using a 100\,MVA basis.
 
 \pgfplotsset{rhhc/.style={
     axis lines=left, xmajorgrids=true, ymajorgrids=true, grid style={gray!10},
@@ -36,7 +36,7 @@ Five variants differ only in the windings and earthing of the transformers with 
 \end{enumerate*}
 The clock numbers keep the same phase shift on every 132/33\,kV path.
 
-\begin{figure}[t]
+\begin{figure}[b]
     \centering
     \begin{tikzpicture}
         \begin{semilogyaxis}[rhhc, scale only axis, width=0.78\columnwidth, height=2.1cm, xmin=1.5, xmax=50.5, ymin=3e-5, ymax=4e-3,
@@ -184,7 +184,7 @@ A common simplification scales the fundamental $\pi$-model with the harmonic ord
 \subsection{Computational Tractability}
 \label{sec:tractability}
 
-The master problem keeps two variables per harmonic and one cut per scenario, so the effort lies in the oracle. One complete frequency scan of \textsc{LineCableModels.jl} takes about~1.5\,ms per cable design and~2.8--3.6\,ms per overhead-line design, per parameter point\del{ and frequency}. The full model, with 23 inputs and eight harmonics, requires about 477\,000 \del{such evaluations}\add{evaluations of a design at one parameter point and frequency}. With uncertain current angles, every network model converges in two or three iterations to a relative gap below~$5\cdot10^{-4}$, in 34 to 169\,s on 10 threads. The sign-predicted corners reduce the iterations of the full model from five to three and its time by 30\,\%. Without recombination, each earthing variant solves its 49 harmonics in 5.5--7.5\,minutes on 16 threads, in two iterations, to a relative gap below~$10^{-4}$.
+The master problem keeps two variables per harmonic and one cut per scenario, so the effort lies in the oracle. One complete frequency scan of \textsc{LineCableModels.jl} takes about~1.5\,ms per cable design and~2.8--3.6\,ms per overhead-line design, per parameter point. The full model, with 23 inputs and eight harmonics, requires about 477\,000 evaluations of a design at one parameter point and frequency. With uncertain current angles, every network model converges in two or three iterations to a relative gap below~$5\cdot10^{-4}$, in 34 to 169\,s on 10 threads. The sign-predicted corners reduce the iterations of the full model from five to three and its time by 30\,\%. Without recombination, each earthing variant solves its 49 harmonics in 5.5--7.5\,minutes on 16 threads, in two iterations, to a relative gap below~$10^{-4}$.
 
 \subsection{Comparison with the Literature}
 \label{sec:literature_comparison}
