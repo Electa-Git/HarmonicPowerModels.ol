@@ -31,8 +31,8 @@
         \cite{liu_feasible_2023}            & fr    & ro    & lin.  & unb.  & rob.  &\xmark &\xmark &\cmark &\xmark &\xmark & --    & 8     \\ \arrayrulecolor{black} \hline
         $\star$~\cite{vanacker_hosting_2026}& hhc   & soc   & full  & bal.  & --    &\xmark &\xmark &\xmark &\xmark &\xmark & 1880  & $<$\,6 \\
         $\star$~\cite{vanacker_shhc}        & hhc   & qcqp/soc & full & bal. & pce  &\cmark &\xmark &\xmark &\xmark &\cmark & 30    & $<$\,0.04 \\ \arrayrulecolor{black} \hline
-        \multirow{2}{*}{This work}          & \multirow{2}{*}{hhc}   & \multirow{2}{*}{soc}   & \multirow{2}{*}{full}  & \multirow{2}{*}{bal.}  & an./rob. &\cmark &\xmark &\cmark &\xmark &\cmark & 30$^{*}$ & \del{$<$\,3} \add{$<$\,2} \\ 
-        &&&&& rob. & \xmark & \xmark & \cmark &\xmark & \xmark & 30$^{**}$ & \del{$<$\,8} \add{3} \\
+        \multirow{2}{*}{This work}          & \multirow{2}{*}{hhc}   & \multirow{2}{*}{soc}   & \multirow{2}{*}{full}  & \multirow{2}{*}{bal.}  & an./rob. &\cmark &\xmark &\cmark &\xmark &\cmark & 30$^{*}$ & $<$\,2 \\ 
+        &&&&& rob. & \xmark & \xmark & \cmark &\xmark & \xmark & 30$^{**}$ & 3 \\
     \end{tabular}
 
     \vspace{2pt}
@@ -40,7 +40,7 @@
     $^{a}$(hhc)~harmonic hosting capacity, (hpf)~harmonic power flow, (hra)~harmonic resonance or impedance analysis, (vc)~voltage control, (fr)~feasible region of distributed energy resources.
     $^{b}$(ae)~analytical expression, (pf)~power flow, (fs)~frequency scan, (rma)~resonance mode analysis, (mh)~metaheuristic, (cc)~chance-constrained, (ro)~robust counterpart, (soc)~second-order cone, (qcqp)~quadratically constrained quadratic program; (nodal)~equivalent at one node, (lin.)~linearized.
     $^{c}$(mc)~Monte Carlo, (an.)~analytical or moment-based, (scen.)~scenarios, (pos.)~possibility theory, (int.)~interval or affine arithmetic, (pce)~polynomial chaos expansion, (rob.)~robust.
-    $^{d}$Nodes and solve time in minutes; $^{*}$harmonics 5--25, 23 inputs, 10 threads; $^{**}$zero sequence, harmonics 2--50, \del{16} \add{10} threads.}
+    $^{d}$Nodes and solve time in minutes; $^{*}$harmonics 5--25, 23 inputs, 10 threads; $^{**}$zero sequence, harmonics 2--50, 10 threads.}
 \end{table*}
 
 A key challenge arises from the stochastic nature of the harmonic impedance of the network. System operators describe cables and overhead lines by their sequence resistance, reactance and susceptance at the fundamental frequency, taken from datasheets or commissioning measurements, and harmonic studies extrapolate these values to higher frequencies with scaling rules. In reality, the harmonic impedance follows from the physical inputs of each cable and line, e.g., the resistivities and temperatures of the conductors and screens, the permittivity of the insulation, the dimensions within their manufacturing tolerances, the laying geometry and the earth, data that are often not even available from the manufacturer~\cite[\S\,2.5.2.6]{ametani_cable_2015}. A cable project adds its own variability: the conductor temperature follows the load, the earth resistivity varies by orders of magnitude along the route and over the seasons, and the installed cables depart from their design within the acceptance limits of the standards. The harmonic impedances near a parallel resonance are the most sensitive to these inputs, and the scaling rules miss their joint effect. As the penetration of the converter increases, system operators need transparent metrics to assess whether additional units can be connected without exceeding harmonic limits. Harmonic hosting capacity provides such a metric by defining the maximum allowable harmonic emissions while ensuring compliance with power-quality standards.  The harmonic hosting capacity must therefore hold for every network that the physical inputs allow. 
@@ -93,9 +93,9 @@ Moreover, the zero-sequence harmonics, for which the transformer windings and ea
         \multicolumn{4}{l}{\textit{cables, 33\,kV, 22 links in touching trefoil, center 0.8\,m deep, screens bonded at both ends}} \\
         aluminum conductor cross section~\cite{iec60228_2023} & 400--800\,mm$^{2}$ & by link & -- \\
         conductor DC resistance at 20\,$^{\circ}$C~\cite{iec60228_2023} & 0.0367--0.0778\,$\Omega$/km & $-8$\,\% to nominal & 4.4\,\% $z_{1}$ \\
-        conductor diameter~\cite{iec60228_2023} & 23.0--34.2\,mm & nominal to $+0.4$\,mm & 1.3\,\% $y_{0}$\add{, $y_{1}$} \\
-        XLPE insulation thickness~\cite{iec60502_2_2014} & 8.0\,mm & 7.6 to 8.4\,mm & 4.4\,\% $y_{0}$\add{, $y_{1}$} \\
-        XLPE relative permittivity~\cite{iec60287_1_1_2006} & 2.4 & 2.1 to 2.5 & 12.5\,\% \add{$y_{0}$,} $y_{1}$ \\
+        conductor diameter~\cite{iec60228_2023} & 23.0--34.2\,mm & nominal to $+0.4$\,mm & 1.3\,\% $y_{0}$, $y_{1}$ \\
+        XLPE insulation thickness~\cite{iec60502_2_2014} & 8.0\,mm & 7.6 to 8.4\,mm & 4.4\,\% $y_{0}$, $y_{1}$ \\
+        XLPE relative permittivity~\cite{iec60287_1_1_2006} & 2.4 & 2.1 to 2.5 & 12.5\,\% $y_{0}$, $y_{1}$ \\
         screen DC resistance at 20\,$^{\circ}$C, 48 copper wires of 1.35\,mm & 0.263\,$\Omega$/km & 0.251 to 0.263\,$\Omega$/km & 3.8\,\% $z_{0}$ \\
         jacket thickness~\cite{iec60502_2_2014} & 2.85--3.30\,mm & nominal to $+35$\,\% & 2.0\,\% $z_{1}$ \\
         conductor temperature~\cite{iec60502_2_2014} & 20\,$^{\circ}$C & 10 to 90\,$^{\circ}$C & 26\,\% $z_{0}$ \\
