@@ -61,7 +61,7 @@ with~$\Contribution_{c,\Harmonic,\Unit}$ the weighted transfer impedance or bran
     \mu_{c,\Harmonic} &=& \Expectation\big[|\Response_{c,\Harmonic}|^{2}\big] = \big|\Expectation[\Response_{c,\Harmonic}]\big|^{2} + \nonumber \\ &&\sum_{\Unit \in \HarmonicUnitSet} |\Contribution_{c,\Harmonic,\Unit}|^{2} \big(1 - |\Expectation[e^{\im\phi_{\Unit,\Harmonic}}]|^{2}\big), \IEEEeqnarraynumspace \label{eq:mean_vector} \\
     \GramMat_{c,\Harmonic\Harmonic'} &=& \mathrm{Cov}\big(|\Response_{c,\Harmonic}|^{2}, |\Response_{c,\Harmonic'}|^{2}\big), \label{eq:gram_matrix}
 \end{IEEEeqnarray}
-where the mean \del{follows from the Hoeffding decomposition of~$|\Response_{c,\Harmonic}|^{2}$ into mutually orthogonal terms, i.e., the squared mean plus the variances of the independent unit contributions}\add{is the squared magnitude of the expected response plus the variance of every unit contribution, as the cross terms of independent units vanish in expectation, and the Gram matrix is the covariance of~\mbox{\cite{vanacker_shhc}}, evaluated exactly}. The Gram matrix involves the moments of each unit up to the fourth order, \add{as the covariance of two squared magnitudes multiplies four unit contributions,} including the joint moments of its angles at different harmonics. As each angle is affine in the random variable of its unit, these moments follow from a Gauss rule for the Beta measure of that unit, to machine precision for any angle range and independent of the degree~$\delta$. The chance constraint thus requires~$|\mathcal{H}_{c}| + |\mathcal{H}_{c}|^{2}$ precomputed scalars per constraint, independent of the number of units. The risk factor~$\lambda(\varepsilon)$ is constant: either the Gaussian quantile~$\lambda(\varepsilon) = \Phi^{-1}(1-\varepsilon)$, which is exact for a normally distributed constrained quantity, or the Cantelli bound~$\lambda(\varepsilon) = \sqrt{(1-\varepsilon)/\varepsilon}$, which holds for any distribution of finite variance and thus guarantees the chance constraint at the price of conservatism. Both are evaluated against the exact quantile in Section~\ref{sec:risk_factor_results}.
+where the mean is the squared magnitude of the expected response plus the variance of every unit contribution, as the cross terms of independent units vanish in expectation, and the Gram matrix is the covariance of~\mbox{\cite{vanacker_shhc}}, evaluated exactly. The Gram matrix involves the moments of each unit up to the fourth order, as the covariance of two squared magnitudes multiplies four unit contributions, including the joint moments of its angles at different harmonics. As each angle is affine in the random variable of its unit, these moments follow from a Gauss rule for the Beta measure of that unit, to machine precision for any angle range and independent of the degree~$\delta$. The chance constraint thus requires~$|\mathcal{H}_{c}| + |\mathcal{H}_{c}|^{2}$ precomputed scalars per constraint, independent of the number of units. The risk factor~$\lambda(\varepsilon)$ is constant: either the Gaussian quantile~$\lambda(\varepsilon) = \Phi^{-1}(1-\varepsilon)$, which is exact for a normally distributed constrained quantity, or the Cantelli bound~$\lambda(\varepsilon) = \sqrt{(1-\varepsilon)/\varepsilon}$, which holds for any distribution of finite variance and thus guarantees the chance constraint at the price of conservatism. Both are evaluated against the exact quantile in Section~\ref{sec:risk_factor_results}.
 
 The stochastic harmonic hosting capacity is the second-order cone program,
 \begin{IEEEeqnarray}{ l l l }
@@ -99,7 +99,7 @@ A phase-balanced three-phase power system allows a single-phase representation o
     \item [2)] negative sequence~$\Harmonic \in \HarmonicSet^{\texttt{-}} \subset \HarmonicSet: h = 2+3n$, and
     \item [3)] zero sequence~$\Harmonic \in \HarmonicSet^{\texttt{0}} \subset \HarmonicSet: h = 3+3n$,
 \end{enumerate}
-where~$n \in \mathbb{N}_{0}$. For the positive and negative sequence, the network is the positive-sequence one, \add{as a passive and balanced network has equal positive- and negative-sequence impedances,} with the phase shifts of the transformer vector groups~\cite{vanacker_shhc}. For the zero sequence, four aspects differ:
+where~$n \in \mathbb{N}_{0}$. For the positive and negative sequence, the network is the positive-sequence one, as a passive and balanced network has equal positive- and negative-sequence impedances, with the phase shifts of the transformer vector groups~\cite{vanacker_shhc}. For the zero sequence, four aspects differ:
 \begin{enumerate}
     \item[(i)] cables and overhead lines have their zero-sequence series impedance and shunt admittance, which follow from Section~\ref{sec:parameter_uncertainty} with the earth return and the screen bonding;
     \item[(ii)] transformer windings follow the zero-sequence model of~\cite{geth_harmonic_2022}: an earthed star passes the zero sequence through three times its neutral impedance, whereas an unearthed star or a delta blocks it, so that a winding pair is a series element between two earthed stars, a shunt to earth at the earthed star of a delta--star pair, and open otherwise;
@@ -122,25 +122,13 @@ The resulting problem is hybrid: the angles are treated in probability, through 
 \subsection{Cutting-Set Method}
 \label{sec:cutting_set}
 
-Problem~\eqref{eq:rhhc} is solved by the cutting-set method of~\cite{mutapcic_cutting-set_2009}, which alternates between optimization over finite scenario sets and worst-case analysis, or pessimization. Let~$\LatentSet^{(n)}_{c} \subset \LatentSet$ denote the scenario set of constraint~$c$ at iteration~$n$, initialized with the nominal point,~$\LatentSet^{(0)}_{c} = \{\bar{0}\}$. \add{Each iteration solves the master problem, i.e., \eqref{eq:rhhc} with the supremum replaced by the maximum over~$\LatentSet^{(n)}_{c}$, a second-order cone program whose first instance is the stochastic problem~\eqref{eq:shhc} of the nominal network. At its solution, the worst-case analysis of \S\,\ref{sec:sampling} evaluates the normalized violation of every constraint over the box, at~$\LiftedHostingCapacity_{\Harmonic} = (\HostingCapacity^{(n)}_{\Harmonic})^{2}$, the hosting capacity actually allocated,}
-{\color{orange}\begin{IEEEeqnarray}{ r C l }
+Problem~\eqref{eq:rhhc} is solved by the cutting-set method of~\cite{mutapcic_cutting-set_2009}, which alternates between optimization over finite scenario sets and worst-case analysis, or pessimization. Let~$\LatentSet^{(n)}_{c} \subset \LatentSet$ denote the scenario set of constraint~$c$ at iteration~$n$, initialized with the nominal point,~$\LatentSet^{(0)}_{c} = \{\bar{0}\}$. Each iteration solves the master problem, i.e., \eqref{eq:rhhc} with the supremum replaced by the maximum over~$\LatentSet^{(n)}_{c}$, a second-order cone program whose first instance is the stochastic problem~\eqref{eq:shhc} of the nominal network. At its solution, the worst-case analysis of \S\,\ref{sec:sampling} evaluates the normalized violation of every constraint over the box, at~$\LiftedHostingCapacity_{\Harmonic} = (\HostingCapacity^{(n)}_{\Harmonic})^{2}$, the hosting capacity actually allocated,
+\begin{IEEEeqnarray}{ r C l }
     \Violation_{c} &=& \max_{\Latent \in \LatentSet} \; F_{c}\big(\bar{\LiftedHostingCapacity};\ParamVec(\Latent)\big)/a_{c} - 1, \label{eq:violation}
-\end{IEEEeqnarray}}
-\add{and appends the worst point of every constraint with~$\Violation_{c} > \Violation^{\text{tol}}$ to its scenario set, Algorithm~\ref{alg:cutting_set}.}
-\begin{delblock}
-Each iteration
-\begin{enumerate}
-    \item solves the master problem, i.e., \eqref{eq:rhhc} with the supremum replaced by the maximum over~$\LatentSet^{(n)}_{c}$, a second-order cone program; the first master is the stochastic problem~\eqref{eq:shhc} of the nominal network;
-    \item evaluates, at its solution~$(\bar{\HostingCapacity}^{(n)},\bar{\LiftedHostingCapacity}^{(n)})$, the normalized violation of every constraint over the box with the oracle of \S\,\ref{sec:sampling}, at~$\LiftedHostingCapacity_{\Harmonic} = (\HostingCapacity^{(n)}_{\Harmonic})^{2}$, the hosting capacity actually allocated,
-    \begin{IEEEeqnarray}{ r C l }
-        \Violation_{c} &=& \max_{\Latent \in \LatentSet} \; F_{c}\big(\bar{\LiftedHostingCapacity};\ParamVec(\Latent)\big)/a_{c} - 1, \nonumber
-    \end{IEEEeqnarray}
-    and appends, for every constraint with~$\Violation_{c} > \Violation^{\text{tol}}$, its worst point to~$\LatentSet^{(n+1)}_{c}$;
-    \item stops when~$\Violation = \max_{c} \Violation_{c} \leq \Violation^{\text{tol}}$, after repeating the worst-case analysis at maximum effort.
-\end{enumerate}
-\end{delblock}
+\end{IEEEeqnarray}
+and appends the worst point of every constraint with~$\Violation_{c} > \Violation^{\text{tol}}$ to its scenario set, Algorithm~\ref{alg:cutting_set}.
 \begin{algorithm}[!t]
-    {\color{orange}\caption{Cutting-set method for the robust harmonic hosting capacity}
+    \caption{Cutting-set method for the robust harmonic hosting capacity}
     \label{alg:cutting_set}
     \begin{algorithmic}[1]\small
         \State build the dictionary of points of~$\LatentSet$ and store~$\MeanVec_{c}$, $\GramMat_{c}$ at each, \S\,\ref{sec:sampling}
@@ -154,14 +142,14 @@ Each iteration
             \EndIf
             \State append the worst point of every~$c$ with~$\Violation_{c} > \Violation^{\text{tol}}$ to~$\LatentSet^{(n+1)}_{c}$, $n \gets n + 1$
         \EndLoop
-    \end{algorithmic}}
+    \end{algorithmic}
 \end{algorithm}
 Every scenario adds one linear constraint, for an individual harmonic distortion limit, or one second-order cone of dimension~$|\HarmonicSet|+1$, by~\eqref{eq:cc_compact}, so the master problem remains small. With an exact oracle, a bounded feasible set, which the ratings provide, and constraints Lipschitz in~$\bar{\LiftedHostingCapacity}$, the method terminates after a finite number of iterations~\cite{mutapcic_cutting-set_2009}.
 
-\subsection{\add{Upper and Lower} Bounds}
+\subsection{Upper and Lower Bounds}
 \label{sec:bounds}
 
-The master problem relaxes~\eqref{eq:rhhc}, so its value is an upper bound~$\Gamma^{\text{ub}}$ on the robust harmonic hosting capacity~\cite{mutapcic_cutting-set_2009}. A feasible point, and thus a lower bound, follows \del{from a Slater point}\add{by scaling the master solution towards zero harmonic emission}: when every limit is positive, $a_{c} > 0$, \add{injecting no harmonic current satisfies every limit with margin, i.e.,} the point~$\bar{\LiftedHostingCapacity} = \bar{0}$ is strictly feasible, and~\cite{mutapcic_cutting-set_2009} constructs a feasible point as a convex combination of \del{the Slater}\add{this} point and the master solution. Homogeneity of~\eqref{eq:cc_compact} gives a tighter point. For~$s = 1/(1+\Violation)$, every evaluated constraint satisfies
+The master problem relaxes~\eqref{eq:rhhc}, so its value is an upper bound~$\Gamma^{\text{ub}}$ on the robust harmonic hosting capacity~\cite{mutapcic_cutting-set_2009}. A feasible point, and thus a lower bound, follows by scaling the master solution towards zero harmonic emission: when every limit is positive, $a_{c} > 0$, injecting no harmonic current satisfies every limit with margin, i.e., the point~$\bar{\LiftedHostingCapacity} = \bar{0}$ is strictly feasible, and~\cite{mutapcic_cutting-set_2009} constructs a feasible point as a convex combination of this point and the master solution. Homogeneity of~\eqref{eq:cc_compact} gives a tighter point. For~$s = 1/(1+\Violation)$, every evaluated constraint satisfies
 \begin{IEEEeqnarray}{ r C l }
     F_{c}(s\,\bar{\LiftedHostingCapacity};\ParamVec) &=& s\, F_{c}(\bar{\LiftedHostingCapacity};\ParamVec) \;\leq\; s\,(1 + \Violation)\, a_{c} \;=\; a_{c}, \label{eq:homogeneity}
 \end{IEEEeqnarray}
@@ -170,13 +158,13 @@ while~$\sqrt{s}\,\HostingCapacity_{\Harmonic}$ satisfies~$(\sqrt{s}\,\HostingCap
     \Gamma^{\text{lb}} &=& \Gamma^{\text{ub}}/\sqrt{1+\Violation}, \label{eq:bounds} \\
     1 - \Gamma^{\text{lb}}/\Gamma^{\text{ub}} &=& 1 - 1/\sqrt{1+\Violation}, \label{eq:gap}
 \end{IEEEeqnarray}
-where the generic convex combination of~\cite{mutapcic_cutting-set_2009} would scale~$\bar{\HostingCapacity}$ by~$1/(1+\Violation)$. The reported hosting capacity is the scaled solution. A limit that the fundamental exhausts, $a_{c} \leq 0$, has no \del{Slater}\add{such} point and forces the contributing~$\LiftedHostingCapacity_{\Harmonic}$ to zero, as in~\cite{vanacker_shhc}.
+where the generic convex combination of~\cite{mutapcic_cutting-set_2009} would scale~$\bar{\HostingCapacity}$ by~$1/(1+\Violation)$. The reported hosting capacity is the scaled solution. A limit that the fundamental exhausts, $a_{c} \leq 0$, has no such point and forces the contributing~$\LiftedHostingCapacity_{\Harmonic}$ to zero, as in~\cite{vanacker_shhc}.
 
 The oracle is approximate, so the bounds~\eqref{eq:bounds} hold for the points it evaluated~\cite{mutapcic_cutting-set_2009}; the final worst-case analysis at maximum effort and an a-posteriori check on an independent sample of~$\ParamSet$ limit this.
 
 \subsection{Sampling the Parameter Set}
 \label{sec:sampling}
 
-\del{The oracle evaluates~\eqref{eq:violation} from a dictionary of points of~$\LatentSet$ that is independent of the hosting capacity and is built once.} \add{The worst-case analysis, or oracle, evaluates~\eqref{eq:violation} on a fixed list of points of~$\LatentSet$, the dictionary, built once and independent of the hosting capacity, so that it searches the box without recomputing the network.} For every point, the mean vectors~$\MeanVec_{c}$ and Gram matrices~$\GramMat_{c}$ are stored, so the violation of every constraint at every point costs a few inner products. The dictionary holds the nominal point, the vertices of~$\LatentSet$ for a dimension~$d \leq 10$ and sign-predicted corners otherwise, and a quasi-random background. The~$2^{d}$ vertices are intractable in high dimension, while random points rarely reach a corner of~$\LatentSet$, where the worst cases of slowly varying constraints lie. The sign-predicted corner of a constraint~$c$ and harmonic~$\Harmonic \in \mathcal{H}_{c}$ sets every latent coordinate to the sign of~$\partial \mu_{c,\Harmonic}/\partial \zeta_{j}$ at the nominal point, and keeps the coordinates with a negligible sensitivity at zero. These corners maximize the first-order expansion of the mean and are independent of the hosting capacity. At each iteration, the oracle evaluates the dictionary, refines the best points of the most violated constraints by projected-gradient ascent on~$F_{c}$ itself, and appends the refined points to the dictionary. A worst case in the interior of~$\LatentSet$, e.g., where a parallel resonance shifts onto a harmonic, is reached by this ascent.
+The worst-case analysis, or oracle, evaluates~\eqref{eq:violation} on a fixed list of points of~$\LatentSet$, the dictionary, built once and independent of the hosting capacity, so that it searches the box without recomputing the network. For every point, the mean vectors~$\MeanVec_{c}$ and Gram matrices~$\GramMat_{c}$ are stored, so the violation of every constraint at every point costs a few inner products. The dictionary holds the nominal point, the vertices of~$\LatentSet$ for a dimension~$d \leq 10$ and sign-predicted corners otherwise, and a quasi-random background. The~$2^{d}$ vertices are intractable in high dimension, while random points rarely reach a corner of~$\LatentSet$, where the worst cases of slowly varying constraints lie. The sign-predicted corner of a constraint~$c$ and harmonic~$\Harmonic \in \mathcal{H}_{c}$ sets every latent coordinate to the sign of~$\partial \mu_{c,\Harmonic}/\partial \zeta_{j}$ at the nominal point, and keeps the coordinates with a negligible sensitivity at zero. These corners maximize the first-order expansion of the mean and are independent of the hosting capacity. At each iteration, the oracle evaluates the dictionary, refines the best points of the most violated constraints by projected-gradient ascent on~$F_{c}$ itself, and appends the refined points to the dictionary. A worst case in the interior of~$\LatentSet$, e.g., where a parallel resonance shifts onto a harmonic, is reached by this ascent.
 
 
