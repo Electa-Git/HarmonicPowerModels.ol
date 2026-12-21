@@ -42,6 +42,10 @@
 % tracked changes for review: removed text struck through in orange, added text in orange
 \newcommand{\del}[1]{\leavevmode{\color{orange}\sout{#1}}}
 \newcommand{\add}[1]{\leavevmode{\color{orange}\,#1}}
+\colorlet{ORANGE}{orange} % \IEEEPARstart uppercases its argument
+\newenvironment{delblock}{\par\color{orange}\textbf{[delete:]}}{\textbf{[end of deletion]}\par}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 
 %% math packages
 \usepackage{amssymb}
@@ -86,7 +90,7 @@
 
 % abstract
 \begin{abstract}
-The harmonic hosting capacity of a power system depends on the network harmonic impedance, which follows from the physical inputs of its cables and lines, e.g., conductor temperatures, manufacturing tolerances and earth resistivity, known only to lie within intervals. This paper presents a robust harmonic hosting capacity method for phase-balanced three-phase power systems that considers uncertain harmonic current angles, through chance constraints, and cable and line parameters in the worst case over the intervals of their physical inputs. The parameters are computed at every harmonic frequency from these inputs, and the zero sequence includes the windings and earthing of the transformers. For fairness criteria that fix the ratios between the allocations of the units and a constant risk factor, the robust counterpart is a convex semi-infinite second-order cone program, solved by a cutting-set method with sign-predicted corners. For the IEEE 30-bus system with underground cables and overhead lines, the uncertainty of the network costs 14--23\,\% of the hosting capacity up to the 25th harmonic, and the worst cases lie at the least damped network, near resonance. Scaling the fundamental parameters with the harmonic order misplaces the resonances, and its allocation violates the limits of the physical model, also when made robust over factor intervals. Up to the 50th harmonic, the transformer earthing changes the zero-sequence hosting capacity by up to 42\,\%, an effect that fades at the higher orders. Every case solves within minutes.
+The harmonic hosting capacity of a power system depends on the network harmonic impedance, which follows from the physical inputs of its cables and lines, e.g., conductor temperatures, manufacturing tolerances and earth resistivity, \del{known only to lie within intervals}\add{bounded by tolerances and operating ranges rather than known distributions}. This paper presents a robust harmonic hosting capacity method for phase-balanced three-phase power systems that considers uncertain harmonic current angles, through chance constraints, and cable and line parameters in the worst case over the intervals of their physical inputs. The parameters are computed at every harmonic frequency from these inputs, and the zero sequence includes the windings and earthing of the transformers. For fairness criteria that fix the ratios between the allocations of the units and a constant risk factor, the robust counterpart is a convex semi-infinite second-order cone program, solved by a cutting-set method with sign-predicted corners. For the IEEE 30-bus system with underground cables and overhead lines, the uncertainty of the network costs 14--23\,\% of the hosting capacity up to the 25th harmonic, and the worst cases lie at the least damped network, near resonance. Scaling the fundamental parameters with the harmonic order misplaces the resonances, and its allocation violates the limits of the physical model, also when made robust over \del{factor intervals}\add{intervals on its resistance, inductance and capacitance}. Up to the 50th harmonic, the transformer earthing changes the zero-sequence hosting capacity by up to 42\,\%, an effect that fades at the higher orders. Every case\add{, with up to 23 uncertain inputs and 49 harmonics,} solves within \add{three} minutes.
 \end{abstract}
 
 % keywords
